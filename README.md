@@ -101,9 +101,13 @@ claude mcp add transit-agent -- python -m transit --stdio
 전국은 `tago:<도시코드>` 로 노선과 정류장이 나옵니다. 구간거리와 승하차가 없어 추정이 늘어납니다.
 도시 전용 API가 있으면 `transit/providers/` 에 `Provider` 를 하나 만들고 `providers.get` 에 등록하면 됩니다. 분석과 화면은 그대로 씁니다.
 
-## 웹에 올리기
+## 웹에서 쓰기
 
-`app.py` 와 `vercel.json` 으로 Vercel에 배포합니다(서울 리전 icn1). 환경변수에 `TRANSIT_TOKEN` 을 넣지 않으면 `/mcp` 는 열리지 않습니다. 접속할 때 `Authorization: Bearer <토큰>` 또는 `/mcp?token=<토큰>` 을 씁니다.
+- 주소: https://transit-agent.vercel.app (Vercel, 서울 리전 icn1). `main` 에 올리면 자동으로 다시 배포됩니다.
+- 상태 확인: `/health`
+- Vercel 프로젝트의 환경변수에 `TRANSIT_TOKEN` 을 넣지 않으면 `/mcp` 는 열리지 않습니다(503). 토큰은 길고 무작위인 값으로 정하고, 환경변수를 바꾼 뒤에는 다시 배포합니다.
+- 접속: `Authorization: Bearer <토큰>` 헤더 또는 `/mcp?token=<토큰>`. 토큰이 든 주소는 비밀번호처럼 다룹니다.
+- 실제 자료를 쓰려면 `.env.example` 의 API 키도 같은 곳에 넣습니다. 키가 없으면 가상 샘플 자료로만 동작합니다.
 
 ## 시험
 
